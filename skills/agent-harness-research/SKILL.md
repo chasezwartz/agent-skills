@@ -1,43 +1,63 @@
 ---
 name: agent-harness-research
-description: Use when a coding agent loses context, selects the wrong tool, retrieves stale results, fails in one client, or needs a fair comparison of workflow, prompt, model or tool changes. Also use when a fallback works but the required integration remains uncertain.
+description: Use when an agent loses context, selects the wrong tool, retrieves stale results, fails in one client, or succeeds only through a fallback. Also use when evaluating changes to instructions, models, permissions, retrieval, delegation or coding workflows.
 license: MIT
 ---
 
 # Agent Harness Research
 
-The harness is the environment around the model, including its instructions, context, tools, permissions and evaluation. Investigate it when a real failure or measurable cost interferes with the task. Leave a healthy workflow alone.
+The harness is the environment around a model, including its instructions, context, tools, permissions and evaluation. Investigate when a real failure, measured cost or explicit research question warrants it. Leave a healthy workflow alone. This skill grants no permission to install software, change shared settings, launch background work or alter safeguards.
 
-## Locate the first failure
+## 1. Define the outcome and baseline
 
-Recover one concrete action, its expected result and the result observed. Compare with a known success if available. Keep the working session and retrieve only the relevant instruction, trace or configuration. Keep sensitive data private.
+Recover the current task, project instructions, source of truth, permission mode and stopping condition. Define what an outside observer would see if the task succeeded. Distinguish fixing one broken workflow from making a general claim about speed, cost or reliability.
 
-For a tool problem, check the first uncertain step.
+Keep the useful working session. Retrieve the smallest relevant evidence from existing logs, configurations and project history. Redact secrets and personal data. Record the action, expected and actual results, relevant arguments, working directory, return code and observable side effect where available. Keep raw diagnostic detail available privately. Link to it instead of copying long traces into every prompt.
 
-| Claim | Evidence to look for |
+Use exact search or deterministic processing for counts, coverage and exhaustive checks. Semantic retrieval can locate a candidate. Confirm it against the current source. Distinguish the agent's report, a tool response and an independently observed result.
+
+## 2. Find the first divergence
+
+Compare a failure with a known success. Test the first uncertain step in the client and environment that matter.
+
+| State | Useful evidence |
 | --- | --- |
-| Installed | The relevant executable or package exists in the intended environment. |
-| Configured | The active client points to the intended version, profile and working directory. |
-| Discoverable | That client lists the capability in the current session. |
-| Invoked | A real request reached the intended tool. |
-| Useful | The result satisfies the original task against a known answer or external observation. |
+| Installed | The executable, package or skill exists in the intended environment. |
+| Configured | The effective client profile uses the right location, version and working directory. |
+| Discoverable | The running client lists the expected capability. |
+| Invoked | A real request reaches the intended implementation with the expected inputs. |
+| Useful | The result agrees with a known answer or the intended external change actually occurred. |
 
-A fallback can unblock the work. Record separately whether the requested route works. Check stale instructions, missing context, routing, environment and the evaluator before attributing a failure to the model.
+A working fallback may unblock the task. State which route succeeded and which required route remains open. Reading a fixture cannot establish editing, restart recovery or denial of a prohibited action. A prompt asking an agent to behave safely cannot certify a sandbox. Test permission claims only with authorised, harmless fixtures under the native boundary being claimed.
 
-## Test one explanation
+Check competing causes before blaming the model. Compare task ambiguity, conflicting instructions, stale retrieval, lost context after compaction, tool selection and arguments, active configuration, runtime differences, provider interruptions and scoring errors. Select the cheapest observation that separates them. After an interrupted write, inspect the destination before retrying.
 
-Choose a cheap comparison that would distinguish plausible causes. Capture the baseline and change only what the task authorises. Prefer a correction at the source. Never expand permissions, replace the user's instructions or weaken an evaluator to obtain a pass.
+## 3. Change the responsible part
 
-Replay the same action with the same inputs, success criteria and permission mode. Inspect the result. For a persistent change, check discovery and use in a fresh process while preserving the original session. Include an unaffected case when a shared setting could alter other work.
+- Preserve the prior value and rollback route. Prefer deleting a conflicting instruction, correcting an existing mapping or using a supported native facility. Inspect previous failed attempts before repeating them.
+- Make the smallest authorised change that can test the explanation. If local tuning cannot meet the objective, test a substantially different approach early. Preserve other sessions' edits. Leave optional problems outside the task alone.
+- Use deterministic tools for mechanical work. Consider a model or session change only when the likely benefit justifies reconstructing context. Keep one writer for shared state. Delegate only separable work or genuinely distinct evidence, and count the cost.
+- Keep the candidate away from scoring rules and withheld answers. Never loosen permissions, change the target or introduce new hooks to make a failing result appear successful.
 
-Keep a demonstrated improvement. Otherwise undo only your own changes after checking for intervening edits. If access or evidence is missing, name the gap and continue unaffected work.
+## 4. Replay the native workflow
 
-## Limit the conclusion
+Run the same action on the same starting state, with the original inputs, scope, permission mode and acceptance criteria. Inspect the result through its consumer. For a persistent change, check discovery and useful execution in a fresh process without interrupting the original session. Include an unaffected case where behaviour is shared. Test continuation after a restart if continuity is part of the claim.
 
-One repaired case supports that case. For a broader performance claim, compare representative tasks with fixed scoring and held-out examples. Count failures, retries, elapsed time, human interventions and delegated work. Disclose changed conditions. If the evaluator was wrong, correct it transparently and rescore both sides.
+Keep a demonstrated fix. Otherwise undo only your own change after checking for intervening edits. If another writer changed the same setting, preserve their work and report the conflict. One repaired case supports that repair.
 
-Record a recurring fix once where maintainers will find it. Remove temporary probes and return to the original task.
+## 5. Evaluate broader claims only when needed
+
+For a comparative claim, define success, failure, timeouts, budget and treatment of infrastructure errors before running trials.
+
+1. Select representative tasks, including known failures, unaffected cases and realistic recovery. Separate examples used for diagnosis, candidate selection and final held-out evaluation. A case used for tuning is no longer unseen. If answers were accessible, disclose the limitation.
+2. Compare the same task snapshots. Hold model, provider, effort, context, tools, permissions and resource budget constant except for the factor being studied. Separate cold and warm runs. Disclose unavoidable differences and avoid claiming a cause they could explain.
+3. Score verified completion and boundary violations first. Keep the denominator intact, including failed attempts. Count elapsed time, retries, human intervention, tool costs and delegated work. Distinguish assisted completion from autonomous success. Repeat noisy comparisons enough to expose variation. Report regressions and uncertainty.
+4. If the evaluator is wrong, establish the real requirement independently, document the correction and rescore both sides consistently. Keep the original result visible. Never drop inconvenient cases to rescue a candidate.
+
+## 6. Return to the task
+
+Report the symptom, first verified cause, change, observed result and remaining limit. Keep a recurring lesson once in its existing owner with the conditions where it applies. Retire your temporary probes. Another attempt needs new evidence or a changed condition. Stop at the agreed outcome.
 
 ## Example
 
-After a checkout moves, exact text search finds a new function but the index still returns the previous path. Check which root the active client uses. If the mapping is stale and edits are authorised, correct that one mapping. Query the index in a fresh process for the new function and an unchanged neighbour. Verify both paths and contents against the current files.
+A checkout moved. Plain text search finds a new function but an enabled index returns the old path. Compare the active root and a direct index query. If the mapping is stale and a local edit is authorised, correct it once. In a fresh process, query both the new function and an unchanged neighbour. Compare paths and contents against the current files. If the mapping was already correct, inspect which index the client selected and when it refreshed. Leave the model and unrelated launchers alone.

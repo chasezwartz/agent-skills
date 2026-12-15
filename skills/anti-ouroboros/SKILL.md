@@ -1,40 +1,64 @@
 ---
 name: anti-ouroboros
-description: Use when a coding agent keeps retrying, re-auditing, handing work back and forth, rerunning broad test suites after small edits, or building safeguards for its own safeguards. Also use when deciding which checks remain necessary before closing a task.
+description: Use when a coding agent keeps retrying, re-auditing, handing work back and forth, building safeguards for its own safeguards, or rerunning broad suites after small edits. Also use when planning a multi-defect repair or deciding what still needs proof before sign-off.
 license: MIT
 ---
 
 # Anti-Ouroboros
 
-Stop a loop when it stops producing information. Keep every required acceptance check.
+Finish the work without letting verification become a second project. Keep the tests, safeguards and independent review the outcome requires. Stop repeating actions that cannot change the decision.
 
-## Recover the task
+## 1. Recover the actual job
 
-Identify the requested result, the latest scope, the evidence already available and the specific condition for finishing. Honour explicit stops and deferrals immediately. A later stop on one item leaves unrelated authorised work available.
+Identify the requested result, authorised scope, accepted baseline, current owner, known failures and evidence needed to finish. Separate observations from reports and assumptions. Reuse earlier results when their inputs, scope and link to the tested version remain valid.
 
-Before editing, inspect the affected path far enough to group related symptoms by cause. Distinguish product failures, stale tests, environment problems and mistakes in reports. When a test disagrees with observed behaviour, establish the current requirement and its consumer before changing either side.
+Honour an explicit stop or deferral immediately. Do not take a final diagnostic snapshot, relabel the work or ask another agent to continue it. Preserve the known result. Only perform separately authorised cleanup and unaffected work. Reopen deferred work when the relevant condition changes and authority exists.
 
-## Choose the next action
+## 2. Diagnose the affected path before patching
 
-Before another attempt, answer **what changed, or what new fact could this attempt establish?** If neither has an answer, stop repeating that action.
+For a single defect, a direct reproducer may suffice. For interacting faults, hold the relevant baseline stable and complete the reasonably discoverable investigation inside the affected boundary. Follow the real consumer, including failure, restart or concurrent paths where relevant. Avoid a whole-repository audit.
 
-| Situation | Next action |
+Group findings in existing notes. For each material issue, capture the symptom, decisive evidence, violated rule or invariant, affected callers, interactions, severity and smallest safe fix boundary. Mark uncertain causes as hypotheses.
+
+| Finding | What to establish |
 | --- | --- |
-| Several failures trace to one cause | Fix that cause in its existing owner. Run the direct reproducer, then the affected integration checks. |
-| A check fails intermittently | Test a specific source of variation. Preserve the failing observation. A lucky pass cannot establish a fix. |
-| Only the report changed | Correct the report. Reuse results if the tested inputs, criteria and link to the tested version remain intact. |
-| A temporary probe keeps breaking | Simplify or remove the probe. Preserve the underlying requirement and use a direct observation where possible. |
-| A required check is missing | Run it within scope or name the exact blocker. Keep the claim open. |
-| The user deferred the investigation | End it now. Skip the final diagnostic snapshot. |
+| Product or runtime defect | Which observable outcome is wrong, on what inputs? |
+| Lifecycle or concurrency defect | Which interleaving, cancellation, retry or restart breaks the invariant? |
+| Test or environment problem | Which current requirement and consumer does the assertion represent? Can the intended test actually run? |
+| Evidence or bookkeeping error | Can the result still be tied to the exact version, inputs and criteria? |
+| Deferred work or expected behaviour | What is outside scope, or already correct? |
 
-## Close the work
+A shared error message is a clue. Confirm a shared cause before grouping fixes. A broken fixture can coexist with a real regression. Resolve each on its own evidence. Never add production compatibility solely to satisfy an obsolete test.
 
-Keep related fixes with the current owner while useful context remains. Reassess a conflict between components before layering on more patches. Preserve required independent review and any checks justified by the risk.
+## 3. Correct the cause once
 
-Run final checks against a stable version. If inputs change, identify which results are affected. Expand coverage when a specific risk crosses a boundary or the project requires it. Never weaken a test, permission boundary or safety check to finish faster.
+Keep one responsible owner and the useful working session. Fix the shared invariant in dependency order, preserving unrelated work. Specify which behaviour must remain true, which previous results the change invalidates and which regression cases should remain.
 
-State what passed, what remains unverified and whether further action is justified. When the agreed outcome is demonstrated, stop.
+**Stop patching when the design is the obstacle.** Competing sources of truth, accumulating compensating state or the same failure under different interleavings warrant reassessment. Identify the conflicting responsibilities and the smallest boundary that could resolve them. If a fix requires unauthorised migration or changed product semantics, pause that part and state the decision needed. No retry quota applies.
+
+## 4. Select proof by what changed
+
+| Change or unresolved risk | Next useful evidence |
+| --- | --- |
+| One local correction | Replay the smallest failing case. Verify a nearby unaffected case when useful. |
+| Several corrections in one component | Exercise affected paths together, then run the focused regression set on the final revision. |
+| A component boundary could fail | Name the interaction and test it through the real consumer. |
+| Installation, permissions, durability, signing, recovery or a mandatory suite | Preserve the required check in the relevant environment. Source tests alone cannot settle it. |
+| A typo in the report only | Correct the record and reuse unchanged evidence. If version identity is uncertain, recover it or repeat only what cannot be tied to the right inputs. |
+
+Keep authoritative test inputs stable during the run. If they change, identify exactly what needs repeating. Never cite a passing run for untested bytes. Prepare required reports and checksums once correctness is established.
+
+## 5. Break the loop without dropping obligations
+
+Before another attempt, name what changed or what new information the action could produce. If neither exists, end that repetition. A mandatory check that cannot run stays open.
+
+- **Intermittent failure.** Preserve the failing observation. Vary one suspected cause or use a controlled schedule. A lucky pass cannot establish a fix.
+- **Faulty probe.** Simplify or retire the probe and recover the original observable. Keep real safety and recovery boundaries intact. Avoid a supervisor for the supervisor.
+- **Review finding.** Preserve required independence. Have the authorised owner reproduce a bounded issue, correct it and repeat affected checks. Continue the remaining review. Restart a wider review only when its assumptions changed or the project requires it.
+- **Diminishing returns.** Weigh the decision still at stake against time, compute and risk. Defer optional work that no longer earns its cost. Escalate a required gap instead of silently waiving it.
+
+Report what passed, what remains unverified and the smallest justified next action. Remove only disposable resources you own. A denied cleanup stays recorded once unless it causes a real problem. When the agreed outcome is proven, stop.
 
 ## Example
 
-A CSV importer fails on three files. All three contain a quoted newline. Reproduce the parsing error, fix the shared reader and check all three files plus an ordinary row. Run the required import integration test on the final code. If only a filename in the summary was mistyped, correct it and retain the results. If the wrong file was actually tested, rerun the affected case.
+Three CSV uploads fail on quoted newlines. Confirm the shared reader is responsible, correct it once, replay all three inputs and check an ordinary row. One upload still fails after a process restart. Inspect the resume offset and replay that case before another parser change. Run the required final import suite on stable code. If only a filename in the summary was mistyped, correct it. If the wrong file was actually tested, rerun the affected case.
